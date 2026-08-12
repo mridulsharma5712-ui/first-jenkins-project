@@ -25,6 +25,14 @@ pipeline {
                 echo 'docker push myrepo/my-app:latest'
             }
         }
+        stage('Deploy to Kubernets') {
+            steps {
+                echo 'kubectl set image deployment/my-nginx my-nginx=myrepo/my-app:latest'
+                // sh 'kubectl set image deployment/my-nginx my-nginx=myrepo/my-app:latest'
+                echo 'kubectl rollout status deployment/my-nginx'
+                // sh 'kubectl rollout status deployment/my-nginx'
+            }
+        }
     }
 }
 
